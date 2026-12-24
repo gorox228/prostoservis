@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ПроСтоСервис — автосервис в Череповце | ул. Краснодонцев, 3/2</title>
+    <meta
+      name="description"
+      content="Автосервис ПроСтоСервис в Череповце (ул. Краснодонцев, 3/2): ТО, замена масла, шиномонтаж, замена ГРМ, ремонт DSG и пневмоподвески VAG, сварка выхлопа. Тел. +7 (993) 750-22-66."
+    />
+    <meta name="theme-color" content="#F3F2EE" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="ПроСтоСервис — автосервис в Череповце (ул. Краснодонцев, 3/2)" />
+    <meta
+      property="og:description"
+      content="Замена масла от 1 000 ₽, шиномонтаж от 1 500 ₽, сварка выхлопа от 3 000 ₽, ГРМ, сцепление и ремонт DSG. Пн–Пт 09:00–19:00."
+    />
+    <meta property="og:image" content="./images/real/mechanic-underbody.jpg" />
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "AutoRepair",
+        "name": "ПроСтоСервис",
+        "telephone": "+7-993-750-22-66",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "ул. Краснодонцев, 3/2",
+          "addressLocality": "Череповец",
+          "addressRegion": "Вологодская область",
+          "postalCode": "162603",
+          "addressCountry": "RU"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 59.130717,
+          "longitude": 37.97168
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "09:00",
+            "closes": "19:00"
+          }
+        ],
+        "paymentAccepted": "Cash, Credit Card",
+        "priceRange": "1000–20000 RUB",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.6",
+          "ratingCount": "12",
+          "reviewCount": "11"
+        },
+        "sameAs": "https://yandex.ru/maps/org/prostoservis/58824044079/"
+      }
+    </script>
+  </head>
+  <body>
+    <!-- 1. COMPACT HEADER -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand-group">
+          <a href="#top" class="brand-wordmark" aria-label="ПроСтоСервис — наверх">
+            <span class="brand-tag" aria-hidden="true"></span>
+            <span>ПРОСТОСЕРВИС</span>
+          </a>
+          <div class="status-pill" id="work-status" data-open="false" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="work-status-text">Пн–Пт 09:00–19:00</span>
+          </div>
+        </div>
+
+        <nav class="header-nav" aria-label="Навигация по разделам">
+          <a href="#prices">Прайс</a>
+          <a href="#gallery">Фото</a>
+          <a href="#process">Как работаем</a>
+          <a href="#reviews">Отзывы</a>
+        </nav>
+
+        <div class="header-contacts">
+          <a href="#map" class="header-address">Череповец, ул. Краснодонцев, 3/2</a>
+          <a href="tel:+79937502266" class="header-phone">+7 993 750 22 66</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 2. SPLIT-HERO -->
+      <section class="hero-section" aria-label="Главный экран">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <div class="hero-top">
+                <div class="hero-kicker">
+                  <span><strong>Череповец</strong> · ул. Краснодонцев, 3/2</span>
+                  <span>Пн–Пт 09:00–19:00</span>
+                  <span>59.1307° N, 37.9717° E</span>
+                </div>
+
+                <h1 class="hero-title">
+                  Автосервис на Краснодонцев: ТО, шиномонтаж, сварка выхлопа и ремонт VAG / DSG
+                </h1>
+
+                <p class="hero-lead">
+                  Берём в работу легковые авто и кроссоверы любых марок. Называем стоимость до начала
+                  работ, заказываем запчасти на месте по VIN и не навязываем лишних замен.
+                </p>
+
+                <div class="hero-actions">
+                  <a href="#booking" class="btn btn-primary">Записаться на ремонт</a>
+                  <a href="#prices" class="btn btn-outline">Смотреть прайс</a>
+                </div>
+              </div>
+
+              <div class="hero-specs">
+                <div class="hero-spec-cell">
+                  <div class="hero-spec-label">Режим работы</div>
+                  <div class="hero-spec-value mono">Пн–Пт · 09:00–19:00</div>
+                </div>
+                <div class="hero-spec-cell">
+                  <div class="hero-spec-label">Оплата</div>
+                  <div class="hero-spec-value">Картой или наличными</div>
+                </div>
+                <div class="hero-spec-cell">
+                  <div class="hero-spec-label">Запчасти</div>
+                  <div class="hero-spec-value">Под заказ на месте или ваши</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-media">
+              <div
+                class="hero-photo-frame"
+                tabindex="0"
+                role="button"
+                aria-label="Увеличить фото ремзоны"
+                data-lightbox-index="0"
+              >
+                <img
+                  src="./images/real/mechanic-underbody.jpg"
+                  alt="Мастер автосервиса ПроСтоСервис осматривает ходовую часть белого Haval F7x на подъёмнике"
+                  width="960"
+                  height="1280"
+                  fetchpriority="high"
+                />
+              </div>
+              <div class="hero-media-footer">
+                <span class="hero-caption">Ремзона · Осмотр ходовой на подъёмнике</span>
+                <a
+                  href="https://yandex.ru/maps/org/prostoservis/58824044079/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="yandex-badge"
+                >
+                  <span class="yandex-score">4,6 / 5</span>
+                  <span>Яндекс Карты · 11 отзывов</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. WORK-ORDER PRICE LIST -->
+      <section class="section-block" id="prices">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="spec-label">Заказ-наряд · Базовые расценки</div>
+              <h2 class="section-title">Прайс-лист на основные работы</h2>
+            </div>
+            <div class="section-meta">
+              Обновлено 14 декабря · Яндекс Карты
+            </div>
+          </div>
+
+          <div class="price-controls">
+            <div class="price-tabs" id="price-tabs" role="tablist" aria-label="Категории прайс-листа"></div>
+            <span class="price-source-note">Цены указаны в рублях</span>
+          </div>
+
+          <div class="work-order-table" role="table" aria-label="Таблица цен на услуги автосервиса">
+            <div class="wo-head" role="row">
+              <div role="columnheader">Код</div>
+              <div role="columnheader">Наименование работ</div>
+              <div class="wo-head-price" role="columnheader">Стоимость</div>
+              <div class="wo-head-action" role="columnheader">Запись</div>
+            </div>
+            <div id="price-rows" role="rowgroup"></div>
+          </div>
+
+          <div class="wo-footer-note">
+            <span>
+              Точная стоимость зависит от марки авто и состояния крепежа — сориентируем по телефону
+              за 2 минуты.
+            </span>
+            <a href="tel:+79937502266" class="mono" style="font-weight: 600; white-space: nowrap">
+              +7 (993) 750-22-66
+            </a>
+          </div>
+
+          <div class="extra-services-box">
+            <div class="extra-services-head">
+              <h3 class="extra-services-title">Также выполняем по записи</h3>
+              <span class="spec-label">Перечень работ из карточки организации</span>
+            </div>
+            <ul class="extra-services-list" id="extra-services-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. REAL SERVICE PHOTO GALLERY -->
+      <section class="section-block" id="gallery">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="spec-label">Репортаж из ремзоны · Без стоков и рендеров</div>
+              <h2 class="section-title">Реальный сервис в фотографиях</h2>
+            </div>
+            <div class="section-meta">
+              Реальные фото ремзоны · Нажмите, чтобы открыть крупно
+            </div>
+          </div>
+
+          <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+      </section>
+
+      <!-- 5. HOW WE WORK -->
+      <section class="section-block process-section" id="process">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="spec-label">Порядок работы</div>
+              <h2 class="section-title">Как устроен приём и ремонт</h2>
+            </div>
+            <div class="section-meta">Без скрытых доплат и навязанных работ</div>
+          </div>
+
+          <div class="process-ledger">
+            <div class="process-row">
+              <div class="process-index">01</div>
+              <h3 class="process-heading">Цена до начала работ</h3>
+              <p class="process-text">
+                Называем стоимость до того, как взять инструмент. Если при разборке найдём скрытую
+                проблему — сначала позвоним, покажем и согласуем сумму, и только потом делаем.
+              </p>
+            </div>
+
+            <div class="process-row">
+              <div class="process-index">02</div>
+              <h3 class="process-heading">Ваши или наши запчасти</h3>
+              <p class="process-text">
+                Можно приехать со своими расходниками или заказать всё на месте — подбираем детали
+                по VIN, в том числе на редкие комплектации и автомобили из США.
+              </p>
+            </div>
+
+            <div class="process-row">
+              <div class="process-index">03</div>
+              <h3 class="process-heading">Показываем реальный износ</h3>
+              <p class="process-text">
+                Спокойно объясняем, что действительно требует замены сейчас, а что ещё походит.
+                Снятые изношенные детали оставляем и показываем при выдаче автомобиля.
+              </p>
+            </div>
+
+            <div class="process-row">
+              <div class="process-index">04</div>
+              <h3 class="process-heading">Запись по времени без очередей</h3>
+              <p class="process-text">
+                Работаем по предварительной записи на конкретный час. Если нужно забрать машину
+                пораньше или срочно прокачать тормоза — стараемся пойти навстречу по графику.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. REAL REVIEWS FROM YANDEX MAPS -->
+      <section class="section-block" id="reviews">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="spec-label">Реальные отклики водителей</div>
+              <h2 class="section-title">Отзывы с Яндекс Карт</h2>
+            </div>
+            <div class="reviews-summary">
+              <span class="reviews-score-big">4,6</span>
+              <span class="reviews-score-meta">из 5 · 12 оценок · 11 отзывов</span>
+            </div>
+          </div>
+
+          <div class="reviews-grid" id="reviews-grid"></div>
+
+          <div class="reviews-footer">
+            <span class="spec-label">Тексты взяты напрямую с карточки организации на Яндекс Картах</span>
+            <a
+              href="https://yandex.ru/maps/org/prostoservis/58824044079/reviews/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              Читать все отзывы на Яндекс Картах
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. QUICK BOOKING -->
+      <section class="section-block" id="booking">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="spec-label">Запись на подъёмник или шиномонтаж</div>
+              <h2 class="section-title">Быстрая заявка на обратный звонок</h2>
+            </div>
+            <div class="section-meta">3 поля · Ответим в рабочее время</div>
+          </div>
+
+          <div class="booking-grid">
+            <div class="booking-form-wrap">
+              <form class="booking-form" id="booking-form" novalidate>
+                <div class="field">
+                  <label class="field-label" for="booking-service">
+                    <span>Что случилось или какая услуга нужна</span>
+                    <span class="field-optional">Необязательно</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="booking-service"
+                    name="service"
+                    class="field-input"
+                    placeholder="Например: замена масла, стук в подвеске, шиномонтаж R17"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="booking-car">
+                    <span>Марка и модель авто</span>
+                    <span class="field-optional">Обязательно</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="booking-car"
+                    name="car"
+                    class="field-input"
+                    placeholder="Например: Skoda Octavia A7, Kia Rio, VW Tiguan"
+                    required
+                  />
+                  <span class="field-error" id="booking-car-error" role="alert"></span>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="booking-phone">
+                    <span>Телефон</span>
+                    <span class="field-optional">Обязательно</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="booking-phone"
+                    name="phone"
+                    class="field-input mono"
+                    placeholder="+7 (___) ___-__-__"
+                    inputmode="tel"
+                    autocomplete="tel"
+                    required
+                  />
+                  <span class="field-error" id="booking-phone-error" role="alert"></span>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Перезвоните мне</button>
+                  <p class="form-disclaimer">
+                    Уточним симптомы, сориентируем по цене и подберём ближайшее свободное окно.
+                  </p>
+                </div>
+              </form>
+
+              <div class="form-success" id="booking-success" aria-live="polite">
+                <h3 class="form-success-title">Данные заявки сформированы</h3>
+                <p class="form-success-summary" id="booking-success-summary"></p>
+                <div class="form-success-actions">
+                  <a href="tel:+79937502266" class="btn btn-primary">Позвонить сейчас</a>
+                  <a href="sms:+79937502266" class="btn btn-outline" id="booking-sms-link">
+                    Отправить SMS мастеру
+                  </a>
+                  <button type="button" class="btn btn-ghost" id="booking-reset">
+                    Заполнить заново
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="booking-direct">
+              <div>
+                <div class="spec-label">Если машина нужна срочно</div>
+                <a href="tel:+79937502266" class="direct-phone-link">+7 (993) 750-22-66</a>
+                <p class="direct-copy">
+                  По телефону быстрее всего оценить стоимость ремонта под вашу марку авто, уточнить
+                  наличие и сроки доставки запчастей или записаться на сегодня.
+                </p>
+              </div>
+
+              <div class="direct-facts">
+                <div class="direct-fact-row">
+                  <span>График</span>
+                  <span class="mono">Пн–Пт 09:00–19:00</span>
+                </div>
+                <div class="direct-fact-row">
+                  <span>Выходные</span>
+                  <span class="mono">Сб–Вс</span>
+                </div>
+                <div class="direct-fact-row">
+                  <span>Оплата</span>
+                  <span>Картой и наличными</span>
+                </div>
+                <div class="direct-fact-row">
+                  <span>Адрес</span>
+                  <span>ул. Краснодонцев, 3/2</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. MAP & DIRECTIONS -->
+      <section class="section-block" id="map">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="spec-label">Проезд и контакты</div>
+              <h2 class="section-title">Как доехать до бокса</h2>
+            </div>
+            <div class="section-meta mono">59.130717, 37.971680</div>
+          </div>
+
+          <div class="map-grid">
+            <div class="map-embed-wrap">
+              <iframe
+                src="https://yandex.ru/map-widget/v1/?ll=37.971680%2C59.130717&mode=poi&poi%5Bpoint%5D=37.971680%2C59.130717&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D58824044079&z=16"
+                title="Карта проезда: ПроСтоСервис, Череповец, ул. Краснодонцев, 3/2"
+                loading="lazy"
+                allowfullscreen
+              ></iframe>
+            </div>
+
+            <div class="map-details">
+              <div class="map-detail-list">
+                <div class="map-detail-item">
+                  <div class="spec-label">Адрес</div>
+                  <div class="map-detail-value">Череповец, ул. Краснодонцев, 3/2</div>
+                  <div class="map-detail-sub">Вологодская область, 162603 · 278 м от ост. «Улица Краснодонцев»</div>
+                  <button type="button" class="copy-coords-btn" id="copy-coords-btn">
+                    <span>59.130717, 37.971680</span>
+                    <span>· Скопировать</span>
+                  </button>
+                </div>
+
+                <div class="map-detail-item">
+                  <div class="spec-label">График работы</div>
+                  <div class="map-detail-value mono">Пн–Пт: 09:00–19:00</div>
+                  <div class="map-detail-sub">Суббота и воскресенье — выходной</div>
+                </div>
+
+                <div class="map-detail-item">
+                  <div class="spec-label">Телефон для записи</div>
+                  <div class="map-detail-value">
+                    <a href="tel:+79937502266" class="mono">+7 (993) 750-22-66</a>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="facade-mini"
+                tabindex="0"
+                role="button"
+                aria-label="Увеличить фото въездных ворот"
+                data-lightbox-index="11"
+              >
+                <img
+                  src="./images/real/facade-gates.jpg"
+                  alt="Въездные металлические ворота автосервиса ПроСтоСервис с вывеской над входом"
+                  width="92"
+                  height="92"
+                  loading="lazy"
+                />
+                <div class="facade-mini-caption">
+                  <strong>Ориентир на месте</strong>
+                  Кирпичное здание, зелёные ворота с чёрно-оранжевой вывеской «ПроСтоСервис».
+                </div>
+              </div>
+
+              <a
+                href="https://yandex.ru/maps/?rtext=~59.130717,37.971680&rtt=auto"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                style="width: 100%"
+              >
+                Построить маршрут в Яндекс Картах
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong style="color: var(--ink)">ПРОСТОСЕРВИС</strong> · Автосервис в Череповце · ул. Краснодонцев, 3/2
+        </div>
+        <div class="footer-links">
+          <a href="#prices">Прайс-лист</a>
+          <a href="#gallery">Фотографии</a>
+          <a href="#reviews">Отзывы</a>
+          <a
+            href="https://yandex.ru/maps/org/prostoservis/58824044079/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Карточка на Яндекс Картах
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 9. STICKY MOBILE BAR (< 768px) -->
+    <div class="mobile-sticky-bar" role="region" aria-label="Быстрые действия">
+      <a href="tel:+79937502266" class="mobile-sticky-btn mobile-sticky-call">Позвонить</a>
+      <a
+        href="https://yandex.ru/maps/?rtext=~59.130717,37.971680&rtt=auto"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mobile-sticky-btn mobile-sticky-route"
+      >
+        Маршрут
+      </a>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Просмотр фотографии">
+      <div class="lightbox-top">
+        <span class="lightbox-counter" id="lightbox-counter">01 / 12</span>
+        <button type="button" class="lightbox-close" id="lightbox-close">Закрыть [Esc]</button>
+      </div>
+      <div class="lightbox-stage" id="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Предыдущее фото">
+          ←
+        </button>
+        <img id="lightbox-img" src="" alt="" />
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Следующее фото">
+          →
+        </button>
+      </div>
+      <div class="lightbox-bottom" id="lightbox-caption"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
