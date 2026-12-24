@@ -15,6 +15,31 @@ function formatPrice(value) {
 }
 
 /* ============================================================================
+   TOAST FEEDBACK
+   ============================================================================ */
+let toastTimer = null;
+
+function showToast(message) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = message;
+  el.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.remove('is-visible');
+  }, 4200);
+}
+
+async function copyTextSafe(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/* ============================================================================
    1. LIVE WORKING HOURS STATUS (Europe/Moscow — Cherepovets, UTC+3)
    Schedule: Mon–Fri 09:00–19:00, Sat–Sun closed
    ============================================================================ */
@@ -34,7 +59,7 @@ function updateLiveStatus() {
     }).formatToParts(now);
 
     const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
-    const day = map.weekday; // Mon, Tue, Wed, Thu, Fri, Sat, Sun
+    const day = map.weekday;
     const hour = Number(map.hour);
     const minute = Number(map.minute);
     const totalMin = hour * 60 + minute;
@@ -169,7 +194,7 @@ function renderGallery() {
   if (!grid) return;
 
   grid.innerHTML = GALLERY_PHOTOS.map((photo, idx) => {
-    const lbIdx = idx + 1; // 0 is HERO_PHOTO
+    const lbIdx = idx + 1;
     return `
       <figure
         class="photo-card photo-card--${photo.layout}"
@@ -297,8 +322,10 @@ function renderReviews() {
 }
 
 /* ============================================================================
-   5. PHONE MASK (+7 (___) ___-__-__) & BOOKING FORM VALIDATION
+   5. PHONE MASK (+7 (___) ___-__-__), BOOKING FORM & MESSENGERS (TG / WA / MAX)
    ============================================================================ */
+let latestBookingMessage = '';
+
 function formatPhoneMask(raw) {
   let digits = raw.replace(/\D/g, '');
   if (!digits) return '';
@@ -324,6 +351,36 @@ function getPhoneDigits(value) {
   return digits;
 }
 
+function initDirectMessengerActions() {
+  // MAX messenger has no universal max.ru/+7... deep-link, so copy the service number
+  // (or booking text + number) before opening MAX to make contacting effortless.
+  document.querySelectorAll('.js-max-link').forEach((link) => {
+    link.addEventListener('click', async () => {
+      const payload = link.dataset.useBooking && latestBookingMessage
+        ? `${latestBookingMessage}\nКонтакт сервиса в Max: ${ORG.phoneDisplay}`
+        : ORG.phoneDisplay;
+      const copied = await copyTextSafe(payload);
+      if (copied) {
+        showToast(
+          link.dataset.useBooking && latestBookingMessage
+            ? `Текст заявки и номер ${ORG.phoneDisplay} скопированы — найдите нас по номеру в Max`
+            : `Номер ${ORG.phoneDisplay} скопирован — введите его в поиске контактов Max`
+        );
+      }
+    });
+  });
+
+  document.querySelectorAll('.js-tg-booking').forEach((link) => {
+    link.addEventListener('click', async () => {
+      if (!latestBookingMessage) return;
+      const copied = await copyTextSafe(latestBookingMessage);
+      if (copied) {
+        showToast('Текст заявки скопирован — вставьте его в открывшийся чат Telegram');
+      }
+    });
+  });
+}
+
 function initBookingForm() {
   const form = document.getElementById('booking-form');
   const phoneInput = document.getElementById('booking-phone');
@@ -333,7 +390,10 @@ function initBookingForm() {
   const carError = document.getElementById('booking-car-error');
   const successBox = document.getElementById('booking-success');
   const successSummary = document.getElementById('booking-success-summary');
-  const smsLink = document.getElementById('booking-sms-link');
+  const waLink = document.getElementById('booking-wa-link');
+  const tgLink = document.getElementById('booking-tg-link');
+  const maxLink = document.getElementById('booking-max-link');
+  const copyBtn = document.getElementById('booking-copy-btn');
   const resetBtn = document.getElementById('booking-reset');
 
   if (!form || !phoneInput) return;
@@ -368,6 +428,8 @@ function initBookingForm() {
     const carVal = (carInput?.value || '').trim();
     const serviceVal = (serviceInput?.value || '').trim();
     const phoneDigits = getPhoneDigits(phoneInput.value);
+    const channelVal =
+      form.querySelector('input[name="channel"]:checked')?.value || 'Звонок';
 
     if (carVal.length < 2) {
       carInput?.classList.add('is-invalid');
@@ -384,31 +446,54 @@ function initBookingForm() {
     if (!valid) return;
 
     const formattedPhone = formatPhoneMask('7' + phoneDigits);
-    const requestDetails = [
+    latestBookingMessage = [
+      'Здравствуйте! Хочу записаться в ПроСтоСервис (ул. Краснодонцев, 3/2).',
+      `Авто: ${carVal}`,
+      serviceVal ? `Работа / проблема: ${serviceVal}` : null,
+      `Телефон: ${formattedPhone}`,
+      `Удобный канал связи: ${channelVal}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const requestLine = [
       `Авто: ${carVal}`,
       serviceVal ? `Работа: ${serviceVal}` : null,
       `Телефон: ${formattedPhone}`,
+      `Канал: ${channelVal}`,
     ]
       .filter(Boolean)
       .join(' · ');
 
     if (successSummary) {
-      successSummary.textContent = `${requestDetails}. Перезвоним в рабочее время (Пн–Пт 09:00–19:00). Если вопрос срочный — наберите напрямую или отправьте SMS с этими данными.`;
+      successSummary.textContent = `${requestLine}. Отправьте готовую заявку напрямую в удобный мессенджер или позвоните мастеру.`;
     }
 
-    if (smsLink) {
-      const smsBody = encodeURIComponent(
-        `Запись в ПроСтоСервис. ${carVal}${serviceVal ? ', ' + serviceVal : ''}. Тел: ${formattedPhone}`
-      );
-      smsLink.href = `sms:${ORG.phoneHref}?body=${smsBody}`;
+    if (waLink) {
+      waLink.href = `${ORG.messengers.whatsappBaseUrl}?text=${encodeURIComponent(
+        latestBookingMessage
+      )}`;
+    }
+    if (tgLink) {
+      tgLink.href = ORG.messengers.telegramUrl;
+    }
+    if (maxLink) {
+      maxLink.href = ORG.messengers.maxUrl;
     }
 
     form.style.display = 'none';
     successBox?.classList.add('is-visible');
   });
 
+  copyBtn?.addEventListener('click', async () => {
+    if (!latestBookingMessage) return;
+    const copied = await copyTextSafe(latestBookingMessage);
+    if (copied) showToast('Текст заявки скопирован в буфер обмена');
+  });
+
   resetBtn?.addEventListener('click', () => {
     form.reset();
+    latestBookingMessage = '';
     form.style.display = '';
     successBox?.classList.remove('is-visible');
     carInput?.focus();
@@ -423,15 +508,9 @@ function initCopyCoords() {
   if (!btn) return;
 
   btn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(ORG.coordsRaw);
-      const original = btn.textContent;
-      btn.textContent = 'Координаты скопированы';
-      setTimeout(() => {
-        btn.textContent = original;
-      }, 2000);
-    } catch {
-      btn.textContent = ORG.coordsRaw;
+    const copied = await copyTextSafe(ORG.coordsRaw);
+    if (copied) {
+      showToast(`Координаты ${ORG.coordsRaw} скопированы`);
     }
   });
 }
@@ -447,5 +526,6 @@ renderExtraServices();
 renderGallery();
 initLightboxControls();
 renderReviews();
+initDirectMessengerActions();
 initBookingForm();
 initCopyCoords();

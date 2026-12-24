@@ -6,9 +6,9 @@
     <title>ПроСтоСервис — автосервис в Череповце | ул. Краснодонцев, 3/2</title>
     <meta
       name="description"
-      content="Автосервис ПроСтоСервис в Череповце (ул. Краснодонцев, 3/2): ТО, замена масла, шиномонтаж, замена ГРМ, ремонт DSG и пневмоподвески VAG, сварка выхлопа. Тел. +7 (993) 750-22-66."
+      content="Автосервис ПроСтоСервис в Череповце (ул. Краснодонцев, 3/2): ТО, замена масла, шиномонтаж, замена ГРМ, ремонт DSG и пневмоподвески VAG, сварка выхлопа. Связь по телефону, Telegram, WhatsApp и Max."
     />
-    <meta name="theme-color" content="#F3F2EE" />
+    <meta name="theme-color" content="#020B0A" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
@@ -17,13 +17,16 @@
       property="og:description"
       content="Замена масла от 1 000 ₽, шиномонтаж от 1 500 ₽, сварка выхлопа от 3 000 ₽, ГРМ, сцепление и ремонт DSG. Пн–Пт 09:00–19:00."
     />
-    <meta property="og:image" content="./images/real/mechanic-underbody.jpg" />
+    <meta property="og:image" content="./images/brand/logo.jpg" />
 
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -32,6 +35,7 @@
         "@context": "https://schema.org",
         "@type": "AutoRepair",
         "name": "ПроСтоСервис",
+        "logo": "./images/brand/logo.jpg",
         "telephone": "+7-993-750-22-66",
         "address": {
           "@type": "PostalAddress",
@@ -67,14 +71,24 @@
     </script>
   </head>
   <body>
-    <!-- 1. COMPACT HEADER -->
+    <!-- 1. COMPACT HEADER (CARBON BLACK MATCHING OFFICIAL LOGO) -->
     <header class="site-header">
       <div class="container header-inner">
         <div class="brand-group">
           <a href="#top" class="brand-wordmark" aria-label="ПроСтоСервис — наверх">
-            <span class="brand-tag" aria-hidden="true"></span>
-            <span>ПРОСТОСЕРВИС</span>
+            <img
+              src="./images/brand/logo.jpg"
+              alt="Логотип ПроСтоСервис"
+              class="brand-logo-img"
+              width="44"
+              height="44"
+            />
+            <span class="brand-text-wrap">
+              <span class="brand-name">ПРОСТОСЕРВИС</span>
+              <span class="brand-sub">Череповец · СТО</span>
+            </span>
           </a>
+
           <div class="status-pill" id="work-status" data-open="false" aria-live="polite">
             <span class="status-dot" aria-hidden="true"></span>
             <span id="work-status-text">Пн–Пт 09:00–19:00</span>
@@ -89,7 +103,38 @@
         </nav>
 
         <div class="header-contacts">
-          <a href="#map" class="header-address">Череповец, ул. Краснодонцев, 3/2</a>
+          <a href="#map" class="header-address">ул. Краснодонцев, 3/2</a>
+
+          <div class="header-messengers" aria-label="Мессенджеры">
+            <a
+              href="https://t.me/+79937502266"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="messenger-btn messenger-btn--dark messenger-btn--compact"
+              title="Написать в Telegram"
+            >
+              TG
+            </a>
+            <a
+              href="https://wa.me/79937502266"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="messenger-btn messenger-btn--dark messenger-btn--compact"
+              title="Написать в WhatsApp"
+            >
+              WA
+            </a>
+            <a
+              href="https://web.max.ru/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="messenger-btn messenger-btn--dark messenger-btn--compact js-max-link"
+              title="Связаться в Max по номеру +7 (993) 750-22-66"
+            >
+              MAX
+            </a>
+          </div>
+
           <a href="tel:+79937502266" class="header-phone">+7 993 750 22 66</a>
         </div>
       </div>
@@ -103,6 +148,11 @@
             <div class="hero-content">
               <div class="hero-top">
                 <div class="hero-kicker">
+                  <span class="brand-stripes" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </span>
                   <span><strong>Череповец</strong> · ул. Краснодонцев, 3/2</span>
                   <span>Пн–Пт 09:00–19:00</span>
                   <span>59.1307° N, 37.9717° E</span>
@@ -119,7 +169,45 @@
 
                 <div class="hero-actions">
                   <a href="#booking" class="btn btn-primary">Записаться на ремонт</a>
-                  <a href="#prices" class="btn btn-outline">Смотреть прайс</a>
+                  <a href="#prices" class="btn btn-outline-dark">Смотреть прайс</a>
+                </div>
+
+                <div class="hero-messengers" aria-label="Быстрая связь в мессенджерах">
+                  <span class="hero-messengers-label">Написать в мессенджер:</span>
+                  <a
+                    href="https://t.me/+79937502266"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="messenger-btn messenger-btn--dark"
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M21.9 4.6c.3-1.2-.8-2.1-1.9-1.6L2.9 9.7c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.3c.3 1 1.6 1.2 2.3.5l2.5-2.6 4.7 3.5c.9.7 2.2.2 2.4-.9l.9-14.9zM9.8 14.3l8.6-7.6-6.9 8.7-.4 3.1-1.3-4.2z"/>
+                    </svg>
+                    <span>Telegram</span>
+                  </a>
+                  <a
+                    href="https://wa.me/79937502266"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="messenger-btn messenger-btn--dark"
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.3 1.3-1.8 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.7-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1 0-1.5.8-2.2 1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5.2.6.8 2.1.9 2.2.1.2.1.4 0 .6-.1.2-.2.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.2.1.9-.1 1.6z"/>
+                    </svg>
+                    <span>WhatsApp</span>
+                  </a>
+                  <a
+                    href="https://web.max.ru/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="messenger-btn messenger-btn--dark js-max-link"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M12 3C6.8 3 3 6.8 3 11.7c0 2.5 1 4.8 2.7 6.4V21l3.1-1.4c1 .3 2.1.4 3.2.4 5.2 0 9-3.7 9-8.3S17.2 3 12 3z"/>
+                      <path d="M8.5 14.5V9.5l3.5 3.3 3.5-3.3v5" stroke-linecap="square" stroke-linejoin="miter"/>
+                    </svg>
+                    <span>Max</span>
+                  </a>
                 </div>
               </div>
 
@@ -203,9 +291,9 @@
           <div class="wo-footer-note">
             <span>
               Точная стоимость зависит от марки авто и состояния крепежа — сориентируем по телефону
-              за 2 минуты.
+              или в мессенджере за 2 минуты.
             </span>
-            <a href="tel:+79937502266" class="mono" style="font-weight: 600; white-space: nowrap">
+            <a href="tel:+79937502266" class="mono" style="font-weight: 700; white-space: nowrap">
               +7 (993) 750-22-66
             </a>
           </div>
@@ -318,15 +406,15 @@
         </div>
       </section>
 
-      <!-- 7. QUICK BOOKING -->
+      <!-- 7. QUICK BOOKING + MESSENGERS (TELEGRAM, WHATSAPP, MAX) -->
       <section class="section-block" id="booking">
         <div class="container">
           <div class="section-header">
             <div>
               <div class="spec-label">Запись на подъёмник или шиномонтаж</div>
-              <h2 class="section-title">Быстрая заявка на обратный звонок</h2>
+              <h2 class="section-title">Оставить заявку или написать в мессенджер</h2>
             </div>
-            <div class="section-meta">3 поля · Ответим в рабочее время</div>
+            <div class="section-meta">3 поля · Телефон, Telegram, WhatsApp, Max</div>
           </div>
 
           <div class="booking-grid">
@@ -381,8 +469,33 @@
                   <span class="field-error" id="booking-phone-error" role="alert"></span>
                 </div>
 
+                <div class="field">
+                  <span class="field-label">
+                    <span>Как удобнее получить ответ</span>
+                    <span class="field-optional">Выбор канала</span>
+                  </span>
+                  <div class="channel-picker" role="radiogroup" aria-label="Предпочтительный канал связи">
+                    <div class="channel-option">
+                      <input type="radio" id="ch-call" name="channel" value="Звонок" checked />
+                      <label for="ch-call">Звонок</label>
+                    </div>
+                    <div class="channel-option">
+                      <input type="radio" id="ch-tg" name="channel" value="Telegram" />
+                      <label for="ch-tg">Telegram</label>
+                    </div>
+                    <div class="channel-option">
+                      <input type="radio" id="ch-wa" name="channel" value="WhatsApp" />
+                      <label for="ch-wa">WhatsApp</label>
+                    </div>
+                    <div class="channel-option">
+                      <input type="radio" id="ch-max" name="channel" value="Max" />
+                      <label for="ch-max">Max</label>
+                    </div>
+                  </div>
+                </div>
+
                 <div class="form-actions">
-                  <button type="submit" class="btn btn-primary">Перезвоните мне</button>
+                  <button type="submit" class="btn btn-primary">Сформировать заявку</button>
                   <p class="form-disclaimer">
                     Уточним симптомы, сориентируем по цене и подберём ближайшее свободное окно.
                   </p>
@@ -390,15 +503,47 @@
               </form>
 
               <div class="form-success" id="booking-success" aria-live="polite">
-                <h3 class="form-success-title">Данные заявки сформированы</h3>
+                <h3 class="form-success-title">Заявка готова к отправке</h3>
                 <p class="form-success-summary" id="booking-success-summary"></p>
-                <div class="form-success-actions">
-                  <a href="tel:+79937502266" class="btn btn-primary">Позвонить сейчас</a>
-                  <a href="sms:+79937502266" class="btn btn-outline" id="booking-sms-link">
-                    Отправить SMS мастеру
+
+                <div class="form-success-channels">
+                  <a
+                    href="https://t.me/+79937502266"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary js-tg-booking"
+                    id="booking-tg-link"
+                  >
+                    В Telegram
                   </a>
-                  <button type="button" class="btn btn-ghost" id="booking-reset">
-                    Заполнить заново
+                  <a
+                    href="https://wa.me/79937502266"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-outline"
+                    id="booking-wa-link"
+                  >
+                    В WhatsApp
+                  </a>
+                  <a
+                    href="https://web.max.ru/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-outline js-max-link"
+                    data-use-booking="true"
+                    id="booking-max-link"
+                  >
+                    В Max
+                  </a>
+                </div>
+
+                <div class="form-success-actions">
+                  <a href="tel:+79937502266" class="btn btn-ghost btn-sm">Позвонить +7 993 750 22 66</a>
+                  <button type="button" class="btn btn-ghost btn-sm" id="booking-copy-btn">
+                    Скопировать текст
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="booking-reset">
+                    Изменить заявку
                   </button>
                 </div>
               </div>
@@ -406,12 +551,63 @@
 
             <aside class="booking-direct">
               <div>
-                <div class="spec-label">Если машина нужна срочно</div>
+                <div class="spec-label">Прямая связь с мастером</div>
                 <a href="tel:+79937502266" class="direct-phone-link">+7 (993) 750-22-66</a>
                 <p class="direct-copy">
-                  По телефону быстрее всего оценить стоимость ремонта под вашу марку авто, уточнить
-                  наличие и сроки доставки запчастей или записаться на сегодня.
+                  Позвоните или напишите в любой удобный мессенджер — скиньте VIN или фото
+                  проблемы, быстро сориентируем по стоимости и срокам.
                 </p>
+
+                <div class="direct-messengers">
+                  <div class="direct-messengers-title">Написать напрямую</div>
+                  <div class="direct-messengers-stack">
+                    <a
+                      href="https://t.me/+79937502266"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="direct-messenger-row"
+                    >
+                      <span class="direct-messenger-left">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M21.9 4.6c.3-1.2-.8-2.1-1.9-1.6L2.9 9.7c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.3c.3 1 1.6 1.2 2.3.5l2.5-2.6 4.7 3.5c.9.7 2.2.2 2.4-.9l.9-14.9zM9.8 14.3l8.6-7.6-6.9 8.7-.4 3.1-1.3-4.2z"/>
+                        </svg>
+                        <span>Telegram</span>
+                      </span>
+                      <span class="direct-messenger-hint">Открыть чат →</span>
+                    </a>
+
+                    <a
+                      href="https://wa.me/79937502266"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="direct-messenger-row"
+                    >
+                      <span class="direct-messenger-left">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.3 1.3-1.8 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.7-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1 0-1.5.8-2.2 1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5.2.6.8 2.1.9 2.2.1.2.1.4 0 .6-.1.2-.2.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.2.1.9-.1 1.6z"/>
+                        </svg>
+                        <span>WhatsApp</span>
+                      </span>
+                      <span class="direct-messenger-hint">Открыть чат →</span>
+                    </a>
+
+                    <a
+                      href="https://web.max.ru/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="direct-messenger-row js-max-link"
+                    >
+                      <span class="direct-messenger-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="M12 3C6.8 3 3 6.8 3 11.7c0 2.5 1 4.8 2.7 6.4V21l3.1-1.4c1 .3 2.1.4 3.2.4 5.2 0 9-3.7 9-8.3S17.2 3 12 3z"/>
+                          <path d="M8.5 14.5V9.5l3.5 3.3 3.5-3.3v5" stroke-linecap="square" stroke-linejoin="miter"/>
+                        </svg>
+                        <span>Max</span>
+                      </span>
+                      <span class="direct-messenger-hint">По номеру +7 993… →</span>
+                    </a>
+                  </div>
+                </div>
               </div>
 
               <div class="direct-facts">
@@ -426,10 +622,6 @@
                 <div class="direct-fact-row">
                   <span>Оплата</span>
                   <span>Картой и наличными</span>
-                </div>
-                <div class="direct-fact-row">
-                  <span>Адрес</span>
-                  <span>ул. Краснодонцев, 3/2</span>
                 </div>
               </div>
             </aside>
@@ -477,9 +669,35 @@
                 </div>
 
                 <div class="map-detail-item">
-                  <div class="spec-label">Телефон для записи</div>
+                  <div class="spec-label">Телефон и мессенджеры</div>
                   <div class="map-detail-value">
                     <a href="tel:+79937502266" class="mono">+7 (993) 750-22-66</a>
+                  </div>
+                  <div class="map-messengers">
+                    <a
+                      href="https://t.me/+79937502266"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="messenger-btn"
+                    >
+                      Telegram
+                    </a>
+                    <a
+                      href="https://wa.me/79937502266"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="messenger-btn"
+                    >
+                      WhatsApp
+                    </a>
+                    <a
+                      href="https://web.max.ru/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="messenger-btn js-max-link"
+                    >
+                      Max
+                    </a>
                   </div>
                 </div>
               </div>
@@ -494,13 +712,13 @@
                 <img
                   src="./images/real/facade-gates.jpg"
                   alt="Въездные металлические ворота автосервиса ПроСтоСервис с вывеской над входом"
-                  width="92"
-                  height="92"
+                  width="88"
+                  height="88"
                   loading="lazy"
                 />
                 <div class="facade-mini-caption">
                   <strong>Ориентир на месте</strong>
-                  Кирпичное здание, зелёные ворота с чёрно-оранжевой вывеской «ПроСтоСервис».
+                  Кирпичное здание, зелёные ворота с чёрно-красной вывеской «ПроСтоСервис».
                 </div>
               </div>
 
@@ -521,19 +739,28 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <div>
-          <strong style="color: var(--ink)">ПРОСТОСЕРВИС</strong> · Автосервис в Череповце · ул. Краснодонцев, 3/2
+        <div class="footer-brand">
+          <img
+            src="./images/brand/logo.jpg"
+            alt="Логотип ПроСтоСервис"
+            width="38"
+            height="38"
+            loading="lazy"
+          />
+          <div>
+            <strong style="color: #FFFFFF">ПРОСТОСЕРВИС</strong> · Череповец, ул. Краснодонцев, 3/2
+          </div>
         </div>
         <div class="footer-links">
-          <a href="#prices">Прайс-лист</a>
-          <a href="#gallery">Фотографии</a>
-          <a href="#reviews">Отзывы</a>
+          <a href="https://t.me/+79937502266" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://wa.me/79937502266" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="https://web.max.ru/" target="_blank" rel="noopener noreferrer" class="js-max-link">Max</a>
           <a
             href="https://yandex.ru/maps/org/prostoservis/58824044079/"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Карточка на Яндекс Картах
+            Яндекс Карты
           </a>
         </div>
       </div>
@@ -542,6 +769,7 @@
     <!-- 9. STICKY MOBILE BAR (< 768px) -->
     <div class="mobile-sticky-bar" role="region" aria-label="Быстрые действия">
       <a href="tel:+79937502266" class="mobile-sticky-btn mobile-sticky-call">Позвонить</a>
+      <a href="#booking" class="mobile-sticky-btn mobile-sticky-msg">Написать</a>
       <a
         href="https://yandex.ru/maps/?rtext=~59.130717,37.971680&rtt=auto"
         target="_blank"
@@ -551,6 +779,9 @@
         Маршрут
       </a>
     </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <!-- LIGHTBOX -->
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Просмотр фотографии">

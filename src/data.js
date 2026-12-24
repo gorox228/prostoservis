@@ -2,6 +2,7 @@ export const ORG = {
   name: 'ПроСтоСервис',
   phoneDisplay: '+7 (993) 750-22-66',
   phoneHref: '+79937502266',
+  phoneDigits: '79937502266',
   addressShort: 'ул. Краснодонцев, 3/2',
   addressFull: 'Вологодская область, г. Череповец, ул. Краснодонцев, 3/2',
   postalCode: '162603',
@@ -16,6 +17,12 @@ export const ORG = {
   yandexReviewsUrl: 'https://yandex.ru/maps/org/prostoservis/58824044079/reviews/',
   yandexRouteUrl: 'https://yandex.ru/maps/?rtext=~59.130717,37.971680&rtt=auto',
   pricesUpdated: '14 декабря',
+  messengers: {
+    telegramUrl: 'https://t.me/+79937502266',
+    whatsappBaseUrl: 'https://wa.me/79937502266',
+    // Если появится прямая ссылка на профиль MAX вида https://max.ru/u/..., замените URL ниже
+    maxUrl: 'https://web.max.ru/',
+  },
 };
 
 export const PRICE_CATEGORIES = [
