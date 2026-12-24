@@ -322,7 +322,7 @@ function renderReviews() {
 }
 
 /* ============================================================================
-   5. PHONE MASK (+7 (___) ___-__-__), BOOKING FORM & MESSENGERS (TG / WA / MAX)
+   5. PHONE MASK (+7 (___) ___-__-__), BOOKING FORM & WHATSAPP HANDOFF
    ============================================================================ */
 let latestBookingMessage = '';
 
@@ -351,36 +351,6 @@ function getPhoneDigits(value) {
   return digits;
 }
 
-function initDirectMessengerActions() {
-  // MAX messenger has no universal max.ru/+7... deep-link, so copy the service number
-  // (or booking text + number) before opening MAX to make contacting effortless.
-  document.querySelectorAll('.js-max-link').forEach((link) => {
-    link.addEventListener('click', async () => {
-      const payload = link.dataset.useBooking && latestBookingMessage
-        ? `${latestBookingMessage}\nКонтакт сервиса в Max: ${ORG.phoneDisplay}`
-        : ORG.phoneDisplay;
-      const copied = await copyTextSafe(payload);
-      if (copied) {
-        showToast(
-          link.dataset.useBooking && latestBookingMessage
-            ? `Текст заявки и номер ${ORG.phoneDisplay} скопированы — найдите нас по номеру в Max`
-            : `Номер ${ORG.phoneDisplay} скопирован — введите его в поиске контактов Max`
-        );
-      }
-    });
-  });
-
-  document.querySelectorAll('.js-tg-booking').forEach((link) => {
-    link.addEventListener('click', async () => {
-      if (!latestBookingMessage) return;
-      const copied = await copyTextSafe(latestBookingMessage);
-      if (copied) {
-        showToast('Текст заявки скопирован — вставьте его в открывшийся чат Telegram');
-      }
-    });
-  });
-}
-
 function initBookingForm() {
   const form = document.getElementById('booking-form');
   const phoneInput = document.getElementById('booking-phone');
@@ -391,8 +361,6 @@ function initBookingForm() {
   const successBox = document.getElementById('booking-success');
   const successSummary = document.getElementById('booking-success-summary');
   const waLink = document.getElementById('booking-wa-link');
-  const tgLink = document.getElementById('booking-tg-link');
-  const maxLink = document.getElementById('booking-max-link');
   const copyBtn = document.getElementById('booking-copy-btn');
   const resetBtn = document.getElementById('booking-reset');
 
@@ -466,19 +434,13 @@ function initBookingForm() {
       .join(' · ');
 
     if (successSummary) {
-      successSummary.textContent = `${requestLine}. Отправьте готовую заявку напрямую в удобный мессенджер или позвоните мастеру.`;
+      successSummary.textContent = `${requestLine}. Отправьте готовую заявку сразу в WhatsApp или позвоните мастеру.`;
     }
 
     if (waLink) {
       waLink.href = `${ORG.messengers.whatsappBaseUrl}?text=${encodeURIComponent(
         latestBookingMessage
       )}`;
-    }
-    if (tgLink) {
-      tgLink.href = ORG.messengers.telegramUrl;
-    }
-    if (maxLink) {
-      maxLink.href = ORG.messengers.maxUrl;
     }
 
     form.style.display = 'none';
@@ -526,6 +488,5 @@ renderExtraServices();
 renderGallery();
 initLightboxControls();
 renderReviews();
-initDirectMessengerActions();
 initBookingForm();
 initCopyCoords();

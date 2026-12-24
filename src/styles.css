@@ -1070,7 +1070,7 @@ button {
 }
 
 /* ==========================================================================
-   7. QUICK BOOKING & MESSENGERS (TELEGRAM, WHATSAPP, MAX)
+   7. QUICK BOOKING & WHATSAPP
    ========================================================================== */
 .booking-grid {
   display: grid;
@@ -1143,8 +1143,8 @@ button {
 
 .channel-picker {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .channel-option {
@@ -1225,9 +1225,9 @@ button {
 }
 
 .form-success-channels {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-bottom: 12px;
 }
 
@@ -1415,10 +1415,12 @@ button {
 }
 
 .map-messengers {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  display: flex;
   margin-top: 10px;
+}
+
+.map-messengers .messenger-btn {
+  width: 100%;
 }
 
 .copy-coords-btn {
@@ -1520,7 +1522,7 @@ button {
 }
 
 /* ==========================================================================
-   TOAST NOTIFICATION (FOR MAX / TELEGRAM COPY-AND-OPEN FEEDBACK)
+   TOAST NOTIFICATION
    ========================================================================== */
 .toast {
   position: fixed;
@@ -1774,8 +1776,7 @@ button {
   }
 
   .hero-messengers .messenger-btn {
-    flex: 1 1 calc(33.33% - 6px);
-    padding-inline: 8px;
+    flex: 1 1 100%;
   }
 
   .hero-photo-frame {
@@ -1844,8 +1845,8 @@ button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .form-success-channels {
-    grid-template-columns: 1fr;
+  .form-success-channels .btn {
+    flex: 1 1 100%;
   }
 
   .process-row {

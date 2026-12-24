@@ -18,10 +18,7 @@ export const ORG = {
   yandexRouteUrl: 'https://yandex.ru/maps/?rtext=~59.130717,37.971680&rtt=auto',
   pricesUpdated: '14 декабря',
   messengers: {
-    telegramUrl: 'https://t.me/+79937502266',
     whatsappBaseUrl: 'https://wa.me/79937502266',
-    // Если появится прямая ссылка на профиль MAX вида https://max.ru/u/..., замените URL ниже
-    maxUrl: 'https://web.max.ru/',
   },
 };
 
