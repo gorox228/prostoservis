@@ -215,7 +215,10 @@ function renderGallery() {
   }).join('');
 
   document.querySelectorAll('[data-lightbox-index]').forEach((el) => {
-    const open = () => openLightbox(Number(el.dataset.lightboxIndex));
+    const raw = el.dataset.lightboxIndex;
+    const targetIdx =
+      raw === 'facade' ? allLightboxPhotos.length - 1 : Number(raw);
+    const open = () => openLightbox(targetIdx);
     el.addEventListener('click', open);
     el.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
