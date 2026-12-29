@@ -1,6 +1,7 @@
 export const ORG = {
   name: 'ПроСтоСервис',
-  domain: 'https://prostoservis-che.ru',
+  // При подключении собственного домена замените URL здесь, в index.html, public/robots.txt и public/sitemap.xml
+  domain: 'https://gorox228.github.io/prostoservis',
   phoneDisplay: '+7 (993) 750-22-66',
   phoneHref: '+79937502266',
   phoneDigits: '79937502266',

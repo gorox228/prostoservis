@@ -1,18 +1,5 @@
 import './styles.css';
-import {
-  ORG,
-  PRICE_CATEGORIES,
-  PRICE_ITEMS,
-  EXTRA_SERVICES,
-  GALLERY_PHOTOS,
-  HERO_PHOTO,
-  FACADE_PHOTO,
-  REVIEWS,
-} from './data.js';
-
-function formatPrice(value) {
-  return new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
-}
+import { ORG, GALLERY_PHOTOS, HERO_PHOTO, FACADE_PHOTO } from './data.js';
 
 /* ============================================================================
    TOAST FEEDBACK
@@ -88,84 +75,32 @@ function updateLiveStatus() {
 }
 
 /* ============================================================================
-   2. PRICE LIST TABS & WORK-ORDER TABLE
+   2. PRICE LIST TABS & BOOKING PRE-FILL (HYDRATES STATIC HTML FOR SEO)
    ============================================================================ */
-let activeCategory = 'all';
+function initPriceTable() {
+  const tabs = document.querySelectorAll('#price-tabs .price-tab');
+  const rows = document.querySelectorAll('#price-rows .wo-row');
 
-function renderPriceTabs() {
-  const container = document.getElementById('price-tabs');
-  if (!container) return;
-
-  container.innerHTML = PRICE_CATEGORIES.map((cat) => {
-    const count =
-      cat.id === 'all'
-        ? PRICE_ITEMS.length
-        : PRICE_ITEMS.filter((item) => item.category === cat.id).length;
-    const selected = cat.id === activeCategory;
-    return `
-      <button
-        type="button"
-        role="tab"
-        class="price-tab"
-        data-category="${cat.id}"
-        aria-selected="${selected}"
-      >
-        ${cat.label} <span class="mono" style="opacity:.65">(${count})</span>
-      </button>
-    `;
-  }).join('');
-
-  container.querySelectorAll('.price-tab').forEach((btn) => {
+  tabs.forEach((btn) => {
     btn.addEventListener('click', () => {
-      activeCategory = btn.dataset.category;
-      renderPriceTabs();
-      renderPriceRows();
+      const category = btn.dataset.category || 'all';
+      tabs.forEach((t) => {
+        t.setAttribute('aria-selected', String(t === btn));
+      });
+      rows.forEach((row) => {
+        const visible = category === 'all' || row.dataset.category === category;
+        row.hidden = !visible;
+      });
     });
   });
-}
 
-function renderPriceRows() {
-  const container = document.getElementById('price-rows');
-  if (!container) return;
-
-  const items =
-    activeCategory === 'all'
-      ? PRICE_ITEMS
-      : PRICE_ITEMS.filter((item) => item.category === activeCategory);
-
-  container.innerHTML = items
-    .map(
-      (item) => `
-      <div class="wo-row" role="row">
-        <div class="wo-code" role="cell">${item.code}</div>
-        <div class="wo-info" role="cell">
-          <div class="wo-name">${item.title}</div>
-          ${item.note ? `<div class="wo-note">${item.note}</div>` : ''}
-        </div>
-        <div class="wo-price" role="cell">
-          <span class="wo-price-prefix">от</span>${formatPrice(item.price)}
-        </div>
-        <div class="wo-action" role="cell">
-          <button
-            type="button"
-            class="btn btn-ghost btn-sm js-book-service"
-            data-service="${item.title}"
-          >
-            Записаться
-          </button>
-        </div>
-      </div>
-    `
-    )
-    .join('');
-
-  container.querySelectorAll('.js-book-service').forEach((btn) => {
+  document.querySelectorAll('.js-book-service').forEach((btn) => {
     btn.addEventListener('click', () => {
       const serviceInput = document.getElementById('booking-service');
       const carInput = document.getElementById('booking-car');
       const formSection = document.getElementById('booking');
       if (serviceInput) {
-        serviceInput.value = btn.dataset.service;
+        serviceInput.value = btn.dataset.service || '';
       }
       if (formSection) {
         formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -177,57 +112,11 @@ function renderPriceRows() {
   });
 }
 
-function renderExtraServices() {
-  const list = document.getElementById('extra-services-list');
-  if (!list) return;
-  list.innerHTML = EXTRA_SERVICES.map((name) => `<li>${name}</li>`).join('');
-}
-
 /* ============================================================================
-   3. DOCUMENTARY GALLERY + LIGHTBOX
+   3. DOCUMENTARY GALLERY LIGHTBOX (HYDRATES STATIC HTML FOR SEO)
    ============================================================================ */
 const allLightboxPhotos = [HERO_PHOTO, ...GALLERY_PHOTOS, FACADE_PHOTO];
 let lightboxIndex = 0;
-
-function renderGallery() {
-  const grid = document.getElementById('gallery-grid');
-  if (!grid) return;
-
-  grid.innerHTML = GALLERY_PHOTOS.map((photo, idx) => {
-    const lbIdx = idx + 1;
-    return `
-      <figure
-        class="photo-card photo-card--${photo.layout}"
-        tabindex="0"
-        role="button"
-        aria-label="Открыть фото: ${photo.caption}"
-        data-lightbox-index="${lbIdx}"
-      >
-        <div class="photo-frame">
-          <img src="${photo.src}" alt="${photo.alt}" loading="lazy" decoding="async" />
-        </div>
-        <figcaption class="photo-caption-bar">
-          <span class="photo-caption-text">${photo.caption}</span>
-          <span class="photo-zoom-hint">[+]</span>
-        </figcaption>
-      </figure>
-    `;
-  }).join('');
-
-  document.querySelectorAll('[data-lightbox-index]').forEach((el) => {
-    const raw = el.dataset.lightboxIndex;
-    const targetIdx =
-      raw === 'facade' ? allLightboxPhotos.length - 1 : Number(raw);
-    const open = () => openLightbox(targetIdx);
-    el.addEventListener('click', open);
-    el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        open();
-      }
-    });
-  });
-}
 
 function updateLightboxSlide() {
   const photo = allLightboxPhotos[lightboxIndex];
@@ -264,6 +153,20 @@ function closeLightbox() {
 }
 
 function initLightboxControls() {
+  document.querySelectorAll('[data-lightbox-index]').forEach((el) => {
+    const raw = el.dataset.lightboxIndex;
+    const targetIdx =
+      raw === 'facade' ? allLightboxPhotos.length - 1 : Number(raw);
+    const open = () => openLightbox(targetIdx);
+    el.addEventListener('click', open);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open();
+      }
+    });
+  });
+
   const modal = document.getElementById('lightbox');
   const closeBtn = document.getElementById('lightbox-close');
   const prevBtn = document.getElementById('lightbox-prev');
@@ -300,32 +203,7 @@ function initLightboxControls() {
 }
 
 /* ============================================================================
-   4. REVIEWS FROM YANDEX MAPS
-   ============================================================================ */
-function renderReviews() {
-  const grid = document.getElementById('reviews-grid');
-  if (!grid) return;
-
-  grid.innerHTML = REVIEWS.map(
-    (review) => `
-    <article class="review-item">
-      <div>
-        <div class="review-meta">
-          <span class="review-author">${review.author}</span>
-          <span class="review-right">
-            <span>${review.date}</span>
-            <span class="review-rating">${review.rating}</span>
-          </span>
-        </div>
-        <p class="review-text" style="margin-top:14px">${review.text}</p>
-      </div>
-    </article>
-  `
-  ).join('');
-}
-
-/* ============================================================================
-   5. PHONE MASK (+7 (___) ___-__-__), BOOKING FORM & WHATSAPP HANDOFF
+   4. PHONE MASK (+7 (___) ___-__-__), BOOKING FORM & WHATSAPP HANDOFF
    ============================================================================ */
 let latestBookingMessage = '';
 
@@ -466,7 +344,7 @@ function initBookingForm() {
 }
 
 /* ============================================================================
-   6. COPY COORDINATES
+   5. COPY COORDINATES
    ============================================================================ */
 function initCopyCoords() {
   const btn = document.getElementById('copy-coords-btn');
@@ -485,11 +363,7 @@ function initCopyCoords() {
    ============================================================================ */
 updateLiveStatus();
 setInterval(updateLiveStatus, 60000);
-renderPriceTabs();
-renderPriceRows();
-renderExtraServices();
-renderGallery();
+initPriceTable();
 initLightboxControls();
-renderReviews();
 initBookingForm();
 initCopyCoords();
