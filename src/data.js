@@ -216,8 +216,8 @@ export const GALLERY_PHOTOS = [
   },
   {
     src: './images/real/two-posts-work.jpg',
-    alt: 'Одновременная работа на двух подъёмниках: красная Mazda CX-5 и белая Skoda в ремзоне',
-    caption: 'Два поста в работе · Mazda CX-5 и Škoda на подъёмниках',
+    alt: 'Одновременная работа на двух подъёмниках: красная Mazda и белая Škoda в ремзоне',
+    caption: 'Два поста в работе · Mazda и Škoda на подъёмниках',
     tag: 'ПОДЪЁМНИКИ',
     layout: 'portrait',
   },
