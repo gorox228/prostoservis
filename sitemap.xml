@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://gorox228.github.io/prostoservis/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+    <image:image>
+      <image:loc>https://gorox228.github.io/prostoservis/images/real/mechanic-underbody.jpg</image:loc>
+      <image:title>ПроСтоСервис Череповец — осмотр ходовой Haval F7x на подъёмнике</image:title>
+      <image:geo_location>Череповец, Вологодская область, Россия</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://gorox228.github.io/prostoservis/images/real/exhaust-welding.jpg</image:loc>
+      <image:title>Сварка выхлопной системы из нержавеющей стали в Череповце</image:title>
+      <image:geo_location>Череповец, Вологодская область, Россия</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://gorox228.github.io/prostoservis/images/real/haval-jolion-service.jpg</image:loc>
+      <image:title>Плановое ТО Haval Jolion и китайских автомобилей в Череповце</image:title>
+      <image:geo_location>Череповец, Вологодская область, Россия</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://gorox228.github.io/prostoservis/images/real/timing-chain-kia.jpg</image:loc>
+      <image:title>Замена цепи ГРМ на Kia и Hyundai в автосервисе ПроСтоСервис</image:title>
+      <image:geo_location>Череповец, Вологодская область, Россия</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://gorox228.github.io/prostoservis/images/real/brake-disc-new.jpg</image:loc>
+      <image:title>Замена тормозных дисков и ремонт подвески в Череповце</image:title>
+      <image:geo_location>Череповец, Вологодская область, Россия</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://gorox228.github.io/prostoservis/images/real/dsg-clutch.jpg</image:loc>
+      <image:title>Ремонт DSG и замена сцепления VAG в Череповце</image:title>
+      <image:geo_location>Череповец, Вологодская область, Россия</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://gorox228.github.io/prostoservis/images/real/tire-station.jpg</image:loc>
+      <image:title>Шиномонтаж и балансировка колёс на ул. Краснодонцев, 3/2</image:title>
+      <image:geo_location>Череповец, Вологодская область, Россия</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://gorox228.github.io/prostoservis/images/real/facade-gates.jpg</image:loc>
+      <image:title>Автосервис ПроСтоСервис — въезд на ул. Краснодонцев, 3/2, Череповец</image:title>
+      <image:geo_location>Череповец, Вологодская область, Россия</image:geo_location>
+    </image:image>
+  </url>
+</urlset>

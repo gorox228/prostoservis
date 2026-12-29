@@ -1,0 +1,22 @@
+{
+  "name": "ПроСтоСервис — автосервис в Череповце",
+  "short_name": "ПроСтоСервис",
+  "description": "Автосервис на ул. Краснодонцев, 3/2 в Череповце: ТО китайских авто, Kia, Hyundai, VAG, ГРМ, подвеска, тормоза, шиномонтаж, сварка выхлопа и DSG.",
+  "lang": "ru",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#020B0A",
+  "theme_color": "#020B0A",
+  "icons": [
+    {
+      "src": "./favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
